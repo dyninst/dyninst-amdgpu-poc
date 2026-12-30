@@ -23,6 +23,7 @@ set(MUTATORS
   real_write_instrument       # pass-by-address vs by-value fwrite egress eval
   multivar_instrument         # multiple per-wave variables at distinct arena offsets
   getpc_reloc_instrument      # validate getpc-call relocation (getpc-idiom kernel)
+  inreg_call_instrument       # call with 'inreg' arguments in s0-s3: liveness + probe before the call
 )
 foreach(m ${MUTATORS})
   add_executable(${m} ${m}.C)

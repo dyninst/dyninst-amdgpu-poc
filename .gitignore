@@ -48,3 +48,5 @@ mutatees/vectoradd/vaddcall
 mutatees/vectoradd/vaddcall2d
 mutatees/vectoradd/vaddcall3d
 mutatees/vectoradd/spillcall
+mutatees/vectoradd/vaddinreg
+mutatees/vectoradd/vaddinreg.*.ll
