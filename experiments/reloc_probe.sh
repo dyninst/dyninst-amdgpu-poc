@@ -14,14 +14,15 @@
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../scripts/env.sh"
 
-EXE="$MUTATEES/vaddcall"
+MUTATEE="${RELOC_MUTATEE:-vaddcall}"   # another mutatee from $MUTATEES, e.g. vaddinreg
+EXE="$MUTATEES/$MUTATEE"
 FUNCS=(${RELOC_FUNCS:-_Z8vaddcallPfPKfS1_i})
 GFX="${TARGET##*--}"; GFX="${GFX%%:*}"
 RUN="$ROOT/experiments/runs/reloc_probe"; rm -rf "$RUN"; mkdir -p "$RUN"
 
 echo ">> build mutator + mutatee ($GFX)"
 cmake --build "$MUTATORS" --target reloc_probe >/dev/null
-make -C "$MUTATEES" vaddcall >/dev/null
+make -C "$MUTATEES" "$MUTATEE" >/dev/null
 
 echo ">> [1] extract the app co"
 "$OBJDUMP" --offloading "$EXE" >/dev/null 2>&1
